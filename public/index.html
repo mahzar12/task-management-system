@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management System - Login & Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+
+    <div class="auth-container">
+        <!-- Login Form -->
+        <div class="auth-box" id="loginBox">
+            <div class="auth-header">
+                <div class="auth-logo">📋</div>
+                <h1>Task Management</h1>
+                <p>Sign in to your account</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email or Username</label>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <span class="error-message" id="loginEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" class="password-toggle" id="loginPasswordToggle">👁️</button>
+                    </div>
+                    <span class="error-message" id="loginPasswordError"></span>
+                </div>
+
+                <div class="form-footer">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-link" id="forgotLink">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="loginBtn">Sign In</button>
+                <span class="success-message" id="loginSuccess"></span>
+            </form>
+
+            <div class="divider">OR</div>
+
+            <div class="social-buttons">
+                <button class="btn btn-social" title="Google" onclick="alert('Coming soon!')">🔵 Google</button>
+                <button class="btn btn-social" title="GitHub" onclick="alert('Coming soon!')">⚫ GitHub</button>
+            </div>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="#" class="toggle-form" onclick="toggleForm(event)">Sign Up</a></p>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div class="auth-box hidden" id="registerBox">
+            <div class="auth-header">
+                <div class="auth-logo">📋</div>
+                <h1>Create Account</h1>
+                <p>Join us and start managing your tasks</p>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="registerName" 
+                        placeholder="Enter your full name"
+                        required
+                    >
+                    <span class="error-message" id="registerNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="registerEmail" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <span class="error-message" id="registerEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="registerPassword" 
+                            placeholder="Create a strong password"
+                            required
+                        >
+                        <button type="button" class="password-toggle" id="registerPasswordToggle">👁️</button>
+                    </div>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar">
+                            <div class="strength-fill"></div>
+                        </div>
+                        <div class="strength-text">Strength: <span id="strengthLevel">Weak</span></div>
+                    </div>
+                    <span class="error-message" id="registerPasswordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="registerConfirmPassword" 
+                            placeholder="Confirm your password"
+                            required
+                        >
+                        <button type="button" class="password-toggle" id="registerConfirmPasswordToggle">👁️</button>
+                    </div>
+                    <span class="error-message" id="registerConfirmPasswordError"></span>
+                </div>
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="termsAgreement" required>
+                    <label for="termsAgreement">I agree to the Terms & Conditions</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="registerBtn">Create Account</button>
+                <span class="success-message" id="registerSuccess"></span>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="#" class="toggle-form" onclick="toggleForm(event)">Sign In</a></p>
+            </div>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div class="auth-box hidden" id="forgotPasswordBox">
+            <div class="auth-header">
+                <div class="auth-logo">🔑</div>
+                <h1>Forgot Password</h1>
+                <p>Enter your email to reset your password</p>
+            </div>
+
+            <form id="forgotPasswordForm" class="auth-form">
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="forgotEmail" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <span class="error-message" id="forgotEmailError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="forgotPasswordBtn">Send Reset Link</button>
+                <span class="success-message" id="forgotPasswordSuccess"></span>
+            </form>
+
+            <div class="auth-footer">
+                <p><a href="#" class="toggle-form" onclick="toggleForm(event)">Back to Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
